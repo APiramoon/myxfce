@@ -1,0 +1,5 @@
+# local artefacts
+*.part
+*.tmp
+.cache/
+__pycache__/

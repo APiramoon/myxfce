@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Phone Proxy: Enable
+GenericName=Enable phone tethering proxy
+Comment=Enable the HTTP (8080) and SOCKS5 (1080) phone tethering proxy for this session
+Exec=__HOME__/.local/bin/xfce-proxy on
+Icon=network-workgroup
+Terminal=false
+Categories=Network;Utility;
+Keywords=proxy;tethering;socks;http;

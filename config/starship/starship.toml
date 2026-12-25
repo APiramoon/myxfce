@@ -1,0 +1,40 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Two-line prompt: context on top, input line below. Quiet by default.
+format = """
+$directory$git_branch$git_status$cmd_duration
+$character"""
+
+add_newline = false
+command_timeout = 300
+
+[character]
+success_symbol = "[❯](bold #4cc9f0)"
+error_symbol = "[❯](bold #e27c8e)"
+vimcmd_symbol = "[❮](bold #a78bfa)"
+
+[directory]
+style = "bold #e5e9f0"
+truncation_length = 3
+truncate_to_repo = true
+
+[git_branch]
+symbol = "⎇ "
+style = "#a78bfa"
+
+[git_status]
+style = "#e27c8e"
+format = '([$all_status$ahead_behind]($style) )'
+
+[cmd_duration]
+min_time = 2000
+format = "[took $duration](#8a92a3) "
+
+[package]
+disabled = true
+
+[nodejs]
+format = "[node $version](#8a92a3) "
+
+[python]
+format = "[py $version](#8a92a3) "

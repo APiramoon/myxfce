@@ -1,0 +1,6 @@
+# xfdesktop: clean desktop. Wallpaper paths are chosen at install time (scripts/configure-xfce.sh).
+xfdesktop	/desktop-icons/icon-size	int	48
+xfdesktop	/desktop-icons/file-icons/show-home	bool	true
+xfdesktop	/desktop-icons/file-icons/show-filesystem	bool	false
+xfdesktop	/desktop-icons/file-icons/show-removable	bool	true
+xfdesktop	/desktop-icons/file-icons/show-trash	bool	false

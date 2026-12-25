@@ -1,0 +1,2 @@
+# Session: screen lock command used by xflock4, the panel action, and suspend/resume locking.
+xfce4-session	/general/LockCommand	string	xflock4

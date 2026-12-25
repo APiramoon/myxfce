@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Phone Proxy: Disable
+GenericName=Disable phone tethering proxy
+Comment=Disable the phone tethering proxy and restore the direct connection
+Exec=__HOME__/.local/bin/xfce-proxy off
+Icon=network-offline
+Terminal=false
+Categories=Network;Utility;
+Keywords=proxy;tethering;direct;

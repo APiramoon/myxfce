@@ -1,0 +1,18 @@
+# OPTIONAL - never installed automatically. With --full you are asked one by one (y/N).
+# Developer applications, printing, networking tools, API tester.
+# "aur:" entries come from the AUR and are built by their maintainers; review before installing.
+
+# --- developer ---
+aur:vscodium-bin
+meld
+filezilla
+dbeaver
+docker
+docker-compose
+github-cli
+nmap
+aur:bruno-bin
+
+# --- printing (optional; CUPS is not enabled automatically) ---
+cups
+system-config-printer

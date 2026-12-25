@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+<action>
+	<icon>utilities-terminal</icon>
+	<name>Open Terminal Here</name>
+	<unique-id>xfce-workstation-open-terminal</unique-id>
+	<command>kitty --directory %f</command>
+	<description>Open a kitty terminal in this folder</description>
+	<patterns>*</patterns>
+	<directories/>
+</action>
+<action>
+	<icon>archive-extract</icon>
+	<name>Extract Here</name>
+	<unique-id>xfce-workstation-extract-here</unique-id>
+	<command>file-roller --extract-here %F</command>
+	<description>Extract the selected archive(s) into this folder (File Roller)</description>
+	<patterns>*.zip;*.tar;*.tar.gz;*.tgz;*.tar.xz;*.tar.zst;*.tar.bz2;*.7z;*.rar</patterns>
+	<other-files/>
+</action>
+<action>
+	<icon>archive-insert</icon>
+	<name>Compress with File Roller</name>
+	<unique-id>xfce-workstation-compress</unique-id>
+	<command>file-roller --add %F</command>
+	<description>Create an archive from the selection (File Roller)</description>
+	<patterns>*</patterns>
+	<directories/>
+	<other-files/>
+</action>
+</actions>

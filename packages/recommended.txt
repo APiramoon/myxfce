@@ -1,0 +1,36 @@
+# RECOMMENDED - installed by the default and full profiles (not by --minimal).
+# Command-line utilities requested for this workstation, plus hardware and filesystem support.
+
+# --- terminal utilities ---
+btop
+htop
+fastfetch
+ncdu
+eza
+bat
+ripgrep
+fd
+fzf
+zoxide
+tealdeer
+jq
+lm_sensors
+pacman-contrib
+
+# --- filesystem and device support ---
+ntfs-3g
+exfatprogs
+dosfstools
+gvfs-smb
+gvfs-mtp
+
+# --- Flatpak (Flathub is added only with --with-flathub) ---
+flatpak
+
+# --- archive tools used by File Roller and bsdtar (extract helper) ---
+p7zip
+unrar
+libarchive
+
+# --- PDF/print helpers ---
+xdg-utils

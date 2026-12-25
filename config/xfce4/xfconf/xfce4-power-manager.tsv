@@ -1,0 +1,4 @@
+# xfce4-power-manager. Lid close is handled by systemd-logind (suspend), and the screen is locked
+# before any suspend/hibernate, so resume always shows the lock screen.
+xfce4-power-manager	/lock-screen-suspend-hibernate	bool	true
+xfce4-power-manager	/logind-handle-lid-switch	bool	true

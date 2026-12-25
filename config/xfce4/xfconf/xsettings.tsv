@@ -1,0 +1,17 @@
+# Global GTK / XSettings (channel xsettings), read by xsettingsd and every GTK application.
+xsettings	/Net/ThemeName	string	Nordic
+xsettings	/Net/IconThemeName	string	Papirus-Dark
+xsettings	/Net/EnableEventSounds	bool	false
+xsettings	/Net/EnableInputFeedbackSounds	bool	false
+xsettings	/Gtk/FontName	string	Inter 10
+xsettings	/Gtk/MonospaceFontName	string	JetBrainsMono Nerd Font 10
+xsettings	/Gtk/CursorThemeName	string	phinger-cursors-dark
+xsettings	/Gtk/CursorThemeSize	int	24
+xsettings	/Gtk/DecorationLayout	string	:minimize,maximize,close
+xsettings	/Gtk/CanChangeAccels	bool	false
+xsettings	/Gdk/WindowScalingFactor	int	1
+xsettings	/Xft/Antialias	int	1
+xsettings	/Xft/Hinting	int	1
+xsettings	/Xft/HintStyle	string	hintslight
+xsettings	/Xft/RGBA	string	rgb
+xsettings	/Xft/DPI	int	98304
