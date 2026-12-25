@@ -4,7 +4,7 @@ A reproducible, reversible setup for a polished **XFCE 4.20 desktop on X11** (Ar
 
 It is a set of idempotent shell scripts plus configuration files. It configures *your user account* and installs a curated package list. It does not touch the system beyond `pacman`, and it never changes your drivers, bootloader, kernel, or `pacman.conf`.
 
-> **Status:** the installer, backup/restore, and configuration logic are tested in CI-like checks (see [Testing](#testing)). Live XFCE rendering, NVIDIA behaviour, and the fish/kitty/starship interactive experience must be verified on the target machine. The checklist is in [docs/troubleshooting.md](docs/troubleshooting.md#manual-test-checklist-target-machine).
+> **Status:** the installer, backup/restore, and configuration logic are tested in CI-like checks (see [Testing](#testing)). Live XFCE rendering, NVIDIA behaviour, and the zsh/kitty/starship interactive experience must be verified on the target machine. The checklist is in [docs/troubleshooting.md](docs/troubleshooting.md#manual-test-checklist-target-machine).
 
 ## What you get
 
@@ -15,7 +15,7 @@ It is a set of idempotent shell scripts plus configuration files. It configures 
 | Fonts | Inter (UI), JetBrains Mono Nerd Font (terminal and code), Vazirmatn (Persian), Noto (fallback, Arabic) |
 | Panel | One top panel: Whisker menu, pager, tasklist, system tray, power, proxy indicator, clock |
 | Terminal | kitty with a matching palette |
-| Shell | fish, with starship prompt, aliases, `extract`, `mkcd`, and a `proxy` helper |
+| Shell | zsh with starship prompt, autosuggestions and syntax highlighting, aliases, `extract`, `mkcd`, and a `proxy` helper |
 | Power | Lid, battery and DPMS settings that do not fight systemd-logind |
 | Launcher | Whisker menu only. Rofi and similar tools are not installed |
 | Proxy | Phone-tethering proxy toggle, **always OFF at install and boot** |
@@ -59,7 +59,7 @@ Run the installer from inside your XFCE session (or a terminal within it). Some 
 2. **Snapshot**: copies every path it may change into `~/.local/state/xfce-workstation/backups/` before touching anything. The first snapshot is the permanent `baseline`.
 3. **Packages** (`scripts/install-packages.sh`): installs only what is missing (`pacman -S --needed`). It never runs `pacman -Sy` or `-Syu`, never edits `pacman.conf`, and never disables signature checks.
 4. **Assets** (`scripts/install-assets.sh`): downloads the theme and font sources **pinned to a version and SHA-256**, verifies them, then installs them under `~/.local/share`.
-5. **Configuration**: XFCE, GTK, fonts, panel, keyboard shortcuts, terminal, fish, power, and the proxy toggle. Each script backs up before it writes, and re-running it changes nothing that is already correct.
+5. **Configuration**: XFCE, GTK, fonts, panel, keyboard shortcuts, terminal, zsh, power, and the proxy toggle. Each script backs up before it writes, and re-running it changes nothing that is already correct.
 6. **Health check** (`doctor.sh --quiet`) and a report in `~/.local/state/xfce-workstation/reports/`.
 
 ## Safety guarantees
@@ -103,7 +103,7 @@ xfce-proxy off
 xfce-proxy toggle     # bound to Super+Alt+P; also available from the panel indicator
 ```
 
-It is OFF after install, after reboot, and after login until you switch it on. It does not touch NetworkManager. It writes only a state file under `~/.local/state/xfce-workstation/`. The fish `proxy` function calls the same toggle. See [docs/customization.md](docs/customization.md#changing-the-proxy-endpoints) to change the endpoints.
+It is OFF after install and after every reboot or login, until you switch it on. Its state lives in `$XDG_RUNTIME_DIR`, which is cleared at logout, so it can never come back on by itself. It does not touch NetworkManager. The zsh `proxy` function calls the same toggle and applies the change to the current shell. See [docs/customization.md](docs/customization.md#changing-the-proxy-endpoints) to change the endpoints.
 
 ## Repository layout
 
@@ -126,7 +126,7 @@ tests/run-tests.sh    static and behavioural checks (runs without XFCE)
 
 This runs without an Arch or XFCE system. It checks shell syntax and shellcheck, executable bits, xfconf table structure, TOML, XML, and desktop entries; the package lists; that no code path runs `pacman -Sy`/`-Syu`, edits `pacman.conf`, or pipes a download into a shell; that the dry run changes nothing; that re-runs are idempotent; that the proxy is OFF by default; that restore brings back exactly the pre-install state while personal files are untouched; and regressions for snapshot collisions and TSV parsing.
 
-**Not testable here, and must be checked on the target machine:** XFCE runtime behaviour, applied xfconf settings, NVIDIA compositing, theme rendering, fish/kitty/starship, and the package installation itself. The manual checklist is in [docs/troubleshooting.md](docs/troubleshooting.md#manual-test-checklist-target-machine).
+**Not testable here, and must be checked on the target machine:** XFCE runtime behaviour, applied xfconf settings, NVIDIA compositing, theme rendering, zsh/kitty/starship, and the package installation itself. The manual checklist is in [docs/troubleshooting.md](docs/troubleshooting.md#manual-test-checklist-target-machine).
 
 ## Documentation
 

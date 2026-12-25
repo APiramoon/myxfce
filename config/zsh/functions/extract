@@ -1,0 +1,23 @@
+# extract ARCHIVE... - unpack common archive formats with libarchive's bsdtar (tar, zip, 7z, rar, ...)
+if (( $# == 0 )); then
+  print -u2 "usage: extract ARCHIVE..."
+  return 2
+fi
+if (( ! $+commands[bsdtar] )); then
+  print -u2 "extract: bsdtar not found (package libarchive)"
+  return 1
+fi
+local f rc=0
+for f in "$@"; do
+  if [[ ! -f $f ]]; then
+    print -u2 "extract: no such file: $f"
+    rc=1
+    continue
+  fi
+  if bsdtar -xf "$f"; then
+    print "extracted: $f"
+  else
+    rc=1
+  fi
+done
+return $rc

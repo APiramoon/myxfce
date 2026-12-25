@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2015  # 'check && ok || warn' is intentional: ok/warn always succeed
 # doctor.sh - read-only health check: distro, XFCE 4.20, X11, GPU, packages, configuration,
-# shortcut conflicts, panel layout, fonts, Fish, proxy state and system services.
+# shortcut conflicts, panel layout, fonts, zsh, proxy state and system services.
 # Changes nothing. Exit status: 0 = no failures, 1 = at least one FAIL.
 set -Eeuo pipefail
 
@@ -25,7 +25,8 @@ warn() { WARNS=$((WARNS+1)); printf '  WARN  %s\n' "$*"; }
 fail() { FAILS=$((FAILS+1)); printf '  FAIL  %s\n' "$*"; }
 
 detect_all
-PROXY_STATE="$(cat "${XDG_STATE_HOME:-$HOME/.local/state}/xfce-workstation/proxy.state" 2>/dev/null || echo off)"
+# The proxy state is per login session (XDG_RUNTIME_DIR); it is OFF after reboot or a new login.
+PROXY_STATE="$(cat "${XDG_RUNTIME_DIR:-/tmp/xfce-workstation-$(id -u)}/xfce-workstation/proxy.state" 2>/dev/null || echo off)"
 
 echo "xfce-workstation doctor"
 
@@ -50,7 +51,7 @@ while IFS= read -r line; do
   [[ -z "$line" ]] && continue
   if pkg_installed "$line"; then ok "essential package $line"; else warn "essential package $line not installed"; fi
 done < "$REPO_ROOT/packages/essential.txt"
-for pkg in xfwm4 xfce4-panel xfce4-settings xfce4-whiskermenu-plugin kitty fish starship papirus-icon-theme ttf-jetbrains-mono-nerd inter-font; do
+for pkg in xfwm4 xfce4-panel xfce4-settings xfce4-whiskermenu-plugin kitty zsh starship papirus-icon-theme ttf-jetbrains-mono-nerd inter-font; do
   if pkg_installed "$pkg"; then ok "package $pkg"; else warn "package $pkg not installed"; fi
 done
 for pkg in networkmanager network-manager-applet pipewire-pulse xfce4-screensaver file-roller; do
@@ -67,23 +68,29 @@ if have fc-match; then
 fi
 
 # --- configuration files present and correct ----------------------------------------------
-for f in "$HOME/.config/fish/config.fish" "$HOME/.config/kitty/kitty.conf" "$HOME/.config/gtk-3.0/settings.ini" \
+for f in "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/xfce-workstation.zsh" "$HOME/.config/kitty/kitty.conf" "$HOME/.config/gtk-3.0/settings.ini" \
          "$HOME/.config/gtk-4.0/settings.ini" "$HOME/.config/fontconfig/fonts.conf" "$HOME/.config/starship.toml"; do
   if [[ -f "$f" ]]; then ok "config $(tilde "$f")"; else warn "config $(tilde "$f") missing (run install.sh)"; fi
 done
 if [[ -x "$HOME/.local/bin/xfce-proxy" ]]; then ok "proxy toggle installed"; else warn "proxy toggle missing"; fi
 if [[ "$PROXY_STATE" == on ]]; then warn "phone proxy is ON (xfce-proxy off to restore direct access)"; else ok "phone proxy is OFF (default)"; fi
 
-# --- Fish -------------------------------------------------------------------------------
-if have fish; then
+# --- zsh --------------------------------------------------------------------------------
+ZSH_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
+if have zsh; then
   bad=0
   while IFS= read -r -d '' f; do
-    fish --no-execute "$f" 2>/dev/null || bad=1
-  done < <(find "$HOME/.config/fish" -type f -name '*.fish' -print0 2>/dev/null)
-  (( bad )) && fail "Fish syntax error in ~/.config/fish" || ok "Fish configuration syntax"
-  [[ "$(basename -- "${SHELL:-}")" == fish ]] && ok "login shell is fish" || warn "login shell is not fish (chsh -s /usr/bin/fish)"
+    zsh -n "$f" 2>/dev/null || bad=1
+  done < <(find "$ZSH_DIR" -maxdepth 2 -type f -print0 2>/dev/null)
+  (( bad )) && fail "zsh syntax error in $(tilde "$ZSH_DIR")" || ok "zsh configuration syntax"
+  if grep -qF '# >>> xfce-workstation >>>' "$HOME/.zshrc" 2>/dev/null; then
+    ok "$(tilde "$HOME/.zshrc") sources the xfce-workstation block"
+  else
+    warn "$(tilde "$HOME/.zshrc") has no xfce-workstation block (run scripts/configure-zsh.sh)"
+  fi
+  [[ "$(basename -- "${SHELL:-}")" == zsh ]] && ok "login shell is zsh" || warn "login shell is not zsh (chsh -s /usr/bin/zsh)"
 else
-  warn "fish not installed"
+  warn "zsh not installed"
 fi
 
 # --- XFCE live state (only inside the session) --------------------------------------------

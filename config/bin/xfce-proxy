@@ -5,8 +5,10 @@
 #   SOCKS5 proxy 10.150.143.158:1080   (ALL_PROXY, used by tools that understand SOCKS)
 #
 # * OFF by default. Nothing enables it at boot or at install time.
-# * "on" stores the state, exports the variables into the systemd user manager and the D-Bus
-#   activation environment (so newly started GUI apps inherit them) and into new fish shells.
+# * The state lives in $XDG_RUNTIME_DIR (cleared at logout and reboot), so the proxy is never
+#   still "on" after a restart even though the environment is gone.
+# * "on" exports the variables into the systemd user manager and the D-Bus activation environment
+#   (so newly started GUI apps inherit them) and new zsh shells read the state file.
 # * "off" reverses all of it.
 # * Never touches NetworkManager, pacman, /etc, or any system configuration.
 set -Eeuo pipefail
@@ -14,8 +16,11 @@ set -Eeuo pipefail
 HTTP_PROXY_URL="http://10.150.143.158:8080"
 SOCKS_PROXY_URL="socks5h://10.150.143.158:1080"
 NO_PROXY_LIST="localhost,127.0.0.1,::1"
-STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/xfce-workstation"
+RUNTIME_BASE="${XDG_RUNTIME_DIR:-/tmp/xfce-workstation-$(id -u)}"
+STATE_DIR="$RUNTIME_BASE/xfce-workstation"
 STATE_FILE="$STATE_DIR/proxy.state"
+# Older versions kept the state under ~/.local/state; it is removed on "off" so it cannot resurface.
+LEGACY_STATE_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/xfce-workstation/proxy.state"
 VAR_NAMES=(HTTP_PROXY HTTPS_PROXY http_proxy https_proxy ALL_PROXY all_proxy NO_PROXY no_proxy)
 
 usage() {
@@ -29,7 +34,8 @@ Usage: xfce-proxy <command>
   genmon         one-line output for the panel indicator (used by xfce4-genmon-plugin)
   --help         this help
 
-Nothing is enabled automatically. Changing the state is always an explicit action.
+Nothing is enabled automatically, and the state does not survive logout or reboot.
+Changing the state is always an explicit action.
 EOF
 }
 
@@ -56,7 +62,8 @@ apply_on() {
   export http_proxy="$HTTP_PROXY_URL" https_proxy="$HTTP_PROXY_URL"
   export ALL_PROXY="$SOCKS_PROXY_URL" all_proxy="$SOCKS_PROXY_URL"
   export NO_PROXY="$NO_PROXY_LIST" no_proxy="$NO_PROXY_LIST"
-  mkdir -p -- "$STATE_DIR"
+  mkdir -p -- "$RUNTIME_BASE" "$STATE_DIR"
+  chmod 700 -- "$STATE_DIR"
   printf 'on\n' > "$STATE_FILE.tmp" && mv -f -- "$STATE_FILE.tmp" "$STATE_FILE"
   if systemd_user_ready; then
     for name in "${VAR_NAMES[@]}"; do
@@ -66,7 +73,7 @@ apply_on() {
       dbus-update-activation-environment --systemd "${VAR_NAMES[@]}" || true
     fi
   else
-    echo "xfce-proxy: systemd user manager not reachable; new fish shells will use the proxy, GUI apps will not" >&2
+    echo "xfce-proxy: systemd user manager not reachable; new zsh shells will use the proxy, GUI apps will not" >&2
   fi
   notify "Proxy ON" "HTTP $HTTP_PROXY_URL - SOCKS5 $SOCKS_PROXY_URL"
   echo "proxy: on"
@@ -80,7 +87,7 @@ apply_off() {
     for name in "${VAR_NAMES[@]}"; do export "$name="; done
     dbus-update-activation-environment --systemd "${VAR_NAMES[@]}" 2>/dev/null || true
   fi
-  rm -f -- "$STATE_FILE"
+  rm -f -- "$STATE_FILE" "$LEGACY_STATE_FILE"
   for name in "${VAR_NAMES[@]}"; do unset "$name"; done
   notify "Proxy OFF" "Direct connection restored"
   echo "proxy: off"

@@ -1,0 +1,6 @@
+# mkcd DIR - create a directory (with parents) and enter it
+if (( $# != 1 )); then
+  print -u2 "usage: mkcd DIR"
+  return 2
+fi
+mkdir -p -- "$1" && cd -- "$1"

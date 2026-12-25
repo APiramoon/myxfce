@@ -1,0 +1,11 @@
+# Network diagnostics. NetworkManager (nmcli) and iproute2 (ip, ss) are the only tools used.
+alias ips='ip -br addr'
+alias iproute='ip route'
+alias ports='ss -tulpn'
+alias dnsinfo='resolvectl status'
+alias nmstat='nmcli general status'
+alias nmdev='nmcli device status'
+alias wifis='nmcli device wifi list'
+alias netcheck='ping -c 3 archlinux.org'
+alias pubip='curl -fsS https://ifconfig.me; echo'
+alias bt='bluetoothctl'

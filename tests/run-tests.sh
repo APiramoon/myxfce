@@ -139,8 +139,9 @@ FAKE="$(mktemp -d)"
 trap 'rm -rf "$FAKE"' EXIT
 export HOME="$FAKE"
 export XDG_STATE_HOME="$FAKE/.local/state"
-mkdir -p "$HOME/.config/fish" "$HOME/Documents" "$HOME/.config/xfce4/xfconf/xfce-perchannel-xml"
-echo 'set -g user_marker original' > "$HOME/.config/fish/config.fish"
+export XDG_RUNTIME_DIR="$FAKE/run"; mkdir -p "$XDG_RUNTIME_DIR"; chmod 700 "$XDG_RUNTIME_DIR"
+mkdir -p "$HOME/Documents" "$HOME/.config/xfce4/xfconf/xfce-perchannel-xml"
+echo 'export user_marker=original' > "$HOME/.zshrc"
 echo '<channel name="xfwm4"/>' > "$HOME/.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml"
 echo 'personal' > "$HOME/Documents/notes.txt"
 BEFORE="$(cd "$HOME" && find . -type f -print0 | sort -z | xargs -0 sha256sum)"
@@ -151,14 +152,14 @@ AFTER_DRY="$(cd "$HOME" && find . -type f -print0 | sort -z | xargs -0 sha256sum
 if [[ "$BEFORE" == "$AFTER_DRY" ]]; then pass "dry-run leaves the home directory byte-identical"; else fail "dry-run modified files"; fi
 
 # 7b. real configuration run (no packages, no network assets) + idempotency
-./scripts/configure-fish.sh >/dev/null 2>&1
+./scripts/configure-zsh.sh >/dev/null 2>&1
 ./scripts/configure-proxy.sh >/dev/null 2>&1
 ./scripts/configure-terminal.sh >/dev/null 2>&1
 ./scripts/configure-fonts.sh >/dev/null 2>&1
 ./scripts/configure-gtk.sh >/dev/null 2>&1
-SECOND="$(./scripts/configure-fish.sh 2>&1; ./scripts/configure-proxy.sh 2>&1; ./scripts/configure-terminal.sh 2>&1; ./scripts/configure-gtk.sh 2>&1)"
+SECOND="$(./scripts/configure-zsh.sh 2>&1; ./scripts/configure-proxy.sh 2>&1; ./scripts/configure-terminal.sh 2>&1; ./scripts/configure-gtk.sh 2>&1)"
 if grep -q 'wrote ' <<< "$SECOND"; then fail "re-run rewrote files (not idempotent)"; else pass "re-run is idempotent (no file rewritten)"; fi
-[[ -f "$HOME/.config/fish/conf.d/40-git.fish" ]] && pass "fish conf.d deployed" || fail "fish conf.d missing"
+[[ -f "$HOME/.config/zsh/conf.d/40-git.zsh" ]] && pass "zsh conf.d deployed" || fail "zsh conf.d missing"
 [[ -x "$HOME/.local/bin/xfce-proxy" ]] && pass "proxy toggle installed and executable" || fail "proxy toggle missing"
 
 # 7c. proxy is OFF by default and reversible
@@ -170,10 +171,66 @@ if grep -q 'PX on' <<< "$GENMON_OUT"; then pass "genmon shows ON"; else fail "ge
 "$HOME/.local/bin/xfce-proxy" off >/dev/null 2>&1
 [[ "$("$HOME/.local/bin/xfce-proxy" status | cut -d' ' -f2)" == off ]] && pass "proxy switches OFF again (reversible)" || fail "proxy OFF failed"
 
+echo "== 7c. zsh and proxy behaviour =="
+ZRC="$HOME/.zshrc"
+# the managed block is present exactly once, after the user's own line, and re-runs add nothing
+[[ "$(grep -c '# >>> xfce-workstation >>>' "$ZRC")" -eq 1 ]] && pass "the zshrc has exactly one xfce-workstation block" \
+  || fail "the zshrc block count is not 1"
+grep -q 'export user_marker=original' "$ZRC" && pass "user lines in ~/.zshrc are kept" || fail "user lines lost from ~/.zshrc"
+[[ -f "$HOME/.config/zsh/xfce-workstation.zsh" && -f "$HOME/.config/zsh/functions/proxy" ]] && pass "zsh loader and autoload functions deployed" \
+  || fail "zsh loader or functions missing"
+
+# the proxy state lives in the runtime dir, not in the persistent state dir
+"$HOME/.local/bin/xfce-proxy" on >/dev/null 2>&1 || true
+if [[ -f "$XDG_RUNTIME_DIR/xfce-workstation/proxy.state" && ! -e "$XDG_STATE_HOME/xfce-workstation/proxy.state" ]]; then
+  pass "proxy state is kept in XDG_RUNTIME_DIR (cleared on logout and reboot)"
+else
+  fail "proxy state location is wrong"
+fi
+"$HOME/.local/bin/xfce-proxy" off >/dev/null 2>&1 || true
+
+# a legacy persistent state file cannot switch the proxy on, and is removed by 'off'
+mkdir -p "$XDG_STATE_HOME/xfce-workstation"; echo on > "$XDG_STATE_HOME/xfce-workstation/proxy.state"
+[[ "$("$HOME/.local/bin/xfce-proxy" status | cut -d' ' -f2)" == off ]] && pass "legacy persistent state does not switch the proxy on" \
+  || fail "legacy persistent state turned the proxy on"
+"$HOME/.local/bin/xfce-proxy" off >/dev/null 2>&1 || true
+[[ ! -e "$XDG_STATE_HOME/xfce-workstation/proxy.state" ]] && pass "'off' removes a legacy persistent state file" \
+  || fail "legacy state file survived 'off'"
+
+# the endpoints in the toggle and in the zsh loader must be identical
+ok_consts=1
+for v in 'http://10.150.143.158:8080' 'socks5h://10.150.143.158:1080' 'localhost,127.0.0.1,::1'; do
+  grep -qF "$v" config/bin/xfce-proxy && grep -qF "$v" config/zsh/conf.d/50-proxy.zsh || ok_consts=0
+done
+(( ok_consts )) && pass "proxy endpoints match between xfce-proxy and the zsh loader" || fail "proxy endpoints differ between files"
+
+# no fish left in code, config or packages (docs/ may describe the migration; this file names fish on purpose)
+FISH_HITS="$(grep -RIli 'fish' config scripts lib install.sh uninstall.sh update.sh doctor.sh packages README.md assets 2>/dev/null || true)"
+if [[ -n "$FISH_HITS" ]]; then
+  fail "fish is still referenced: $(grep -RIli 'fish' config scripts lib install.sh uninstall.sh update.sh doctor.sh packages README.md assets 2>/dev/null | tr '\n' ' ')"
+else
+  pass "no fish references remain (zsh is the only shell)"
+fi
+
+# live smoke test in zsh: the block loads, and the proxy follows the state
+if command -v zsh >/dev/null 2>&1; then
+  out_off="$(HOME="$HOME" XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" zsh -i -c 'print -r -- "${HTTP_PROXY:-none}"' 2>/dev/null </dev/null || true)"
+  "$HOME/.local/bin/xfce-proxy" on >/dev/null 2>&1 || true
+  out_on="$(HOME="$HOME" XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" zsh -i -c 'print -r -- "${HTTP_PROXY:-none}"' 2>/dev/null </dev/null || true)"
+  "$HOME/.local/bin/xfce-proxy" off >/dev/null 2>&1 || true
+  if grep -q '^none$' <<< "$out_off" && grep -q '10.150.143.158:8080' <<< "$out_on"; then
+    pass "zsh: proxy is unset by default and set when the state is on"
+  else
+    fail "zsh proxy behaviour (off='$out_off' on='$out_on')"
+  fi
+else
+  skip "zsh not installed: live zsh proxy smoke test skipped"
+fi
+
 # 7d. snapshot + restore returns to the pre-install state, personal files untouched
 ./scripts/restore-backup.sh --baseline >/dev/null 2>&1 || true
 [[ -f "$HOME/.local/bin/xfce-proxy" ]] && fail "restore did not remove files created by install" || pass "restore removed files created by install"
-[[ "$(cat "$HOME/.config/fish/config.fish")" == 'set -g user_marker original' ]] && pass "restore returned config.fish to its original content" || fail "config.fish not restored"
+[[ "$(cat "$HOME/.zshrc")" == 'export user_marker=original' ]] && pass "restore returned the zshrc to its original content" || fail "the zshrc was not restored"
 [[ "$(cat "$HOME/Documents/notes.txt")" == personal ]] && pass "personal files untouched by install and restore" || fail "personal file changed"
 [[ "$(cat "$HOME/.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml")" == '<channel name="xfwm4"/>' ]] && pass "xfconf XML restored" || fail "xfconf XML not restored"
 
@@ -183,7 +240,7 @@ echo "== 7b. Regression tests =="
 REG="$(mktemp -d)"
 (
   export HOME="$REG/home" XDG_STATE_HOME="$REG/state"
-  mkdir -p "$HOME/.config/fish"; echo x > "$HOME/.config/fish/config.fish"
+  mkdir -p "$HOME"; echo x > "$HOME/.zshrc"
   bash -c 'set -Eeuo pipefail; source "$0/lib/common.sh"; backup_snapshot auto; mkdir -p "$HOME/.local/bin"; echo t > "$HOME/.local/bin/xfce-proxy"; backup_snapshot auto' "$ROOT" >/dev/null 2>&1
   B="$XDG_STATE_HOME/xfce-workstation/backups"
   [[ "$(find "$B" -maxdepth 1 -name '*-auto*' | wc -l)" -eq 2 ]]
@@ -217,13 +274,14 @@ else
   fail "shortcut references a proxy action the script does not implement"
 fi
 
-echo "== 8. Fish syntax (only when fish is installed) =="
-if command -v fish >/dev/null 2>&1; then
-  for f in config/fish/config.fish config/fish/conf.d/*.fish config/fish/functions/*.fish; do
-    check "fish --no-execute $f" fish --no-execute "$f"
-  done
+echo "== 8. zsh syntax (only when zsh is installed) =="
+if command -v zsh >/dev/null 2>&1; then
+  while IFS= read -r f; do
+    check "zsh -n $f" zsh -n "$f"
+  done < <(find config/zsh -type f | sort)
+  check "zsh -n zshrc block" zsh -n config/zsh/zshrc-block.zsh
 else
-  skip "fish not installed here: Fish syntax is verified on the target (fish --no-execute)"
+  skip "zsh not installed here: zsh syntax is verified on the target (zsh -n)"
 fi
 
 echo

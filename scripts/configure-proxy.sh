@@ -25,9 +25,9 @@ deploy_rendered "$CONFIG_SRC/applications/xfce-workstation-proxy-off.desktop" \
 deploy_rendered "$CONFIG_SRC/applications/xfce-workstation-proxy-status.desktop" \
   "$HOME/.local/share/applications/xfce-workstation-proxy-status.desktop"
 
-STATE="${XDG_STATE_HOME:-$HOME/.local/state}/xfce-workstation/proxy.state"
-if [[ -f "$STATE" ]] && [[ "$(<"$STATE")" == on ]]; then
-  report_add INFO "proxy is currently ON (left unchanged by install; switch with: xfce-proxy off)"
+# The state is per login session ($XDG_RUNTIME_DIR), so it is always OFF after a reboot or new login.
+if [[ "$("$CONFIG_SRC/bin/xfce-proxy" status | cut -d' ' -f2)" == on ]]; then
+  report_add INFO "proxy is currently ON in this session (left unchanged by install; switch with: xfce-proxy off)"
 else
   report_add OK "proxy is OFF; not enabled at install or boot"
 fi

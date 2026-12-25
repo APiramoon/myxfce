@@ -9,8 +9,8 @@ Everything the desktop looks and behaves like is a file in `config/`. Edit the f
 | Keyboard shortcuts | `config/xfce4/xfconf/xfce4-keyboard-shortcuts.tsv` | `scripts/configure-shortcuts.sh` |
 | Whisker menu | `config/xfce4/panel/whiskermenu-1.rc` | `scripts/configure-panel.sh` |
 | Terminal palette | `config/kitty/kitty.conf`, `xfce-workstation-theme.conf` | `scripts/configure-terminal.sh` |
-| Shell | `config/fish/conf.d/*.fish` | `scripts/configure-fish.sh` |
-| Prompt | `config/starship/starship.toml` | `scripts/configure-fish.sh` |
+| Shell | `config/zsh/conf.d/*.zsh` | `scripts/configure-zsh.sh` |
+| Prompt | `config/starship/starship.toml` | `scripts/configure-zsh.sh` |
 | Packages | `packages/*.txt` | `scripts/install-packages.sh` |
 | Power and lid | `config/xfce4/xfconf/xfce4-power-manager.tsv` | `scripts/configure-power.sh` |
 
@@ -75,6 +75,8 @@ No wallpaper is bundled. The installer keeps any wallpaper you already set. It r
 
 Fonts are configured in `config/fontconfig/fonts.conf` (fallback order) and in `scripts/configure-fonts.sh` (UI and monospace names). To change the monospace font, update `/Gtk/MonospaceFontName` in `xsettings.tsv` and the `font_family` line in `config/kitty/kitty.conf`.
 
-## Adding a fish function or alias
+## Adding a zsh alias or function
 
-Add a file to `config/fish/functions/` (one function per file, named after the function) or edit a numbered file in `config/fish/conf.d/`. Numbers set the load order: `00` environment, `10` appearance, `20` prompt, `30` aliases, `40`-`44` tools, `50` proxy.
+Add a file to `config/zsh/functions/` (one function per file, named after the function, body only: it is autoloaded) or edit a numbered file in `config/zsh/conf.d/`. Numbers set the load order: `00` environment, `05` function path, `10` options and history, `15` completion, `20` highlighting colours, `25` prompt, `30`-`44` aliases, `45` tools, `50` proxy, `90` plugins.
+
+zsh has no abbreviation expansion, so the git, pacman and docker shortcuts are plain aliases. Your own personal settings belong in `~/.config/zsh/conf.d/99-local.zsh` (not managed by this project) or above the managed block in `~/.zshrc`.

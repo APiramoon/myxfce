@@ -1,0 +1,4 @@
+# proxy [on|off|status|toggle] - phone-tethering proxy (see xfce-proxy --help).
+# Runs the toggle, then syncs this shell, so the change applies immediately.
+command xfce-proxy "$@" || return
+_ws_proxy_sync

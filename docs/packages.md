@@ -18,6 +18,7 @@ Packages come from three lists in `packages/`. The installer reads them with `sc
 
 ## Package notes
 
+- **Shell**: `zsh` (MIT), with `zsh-autosuggestions` (MIT) and `zsh-syntax-highlighting` (BSD-3-Clause), all from the Arch `extra` repository. Starship is the prompt.
 - **Fonts**: `ttf-jetbrains-mono-nerd` (terminal and code), `inter-font` (UI), `noto-fonts` (fallback and Arabic), `ttf-nerd-fonts-symbols-mono` (icons), and `vazirmatn-fonts` (Persian, AUR). Vazirmatn is also downloaded by `install-assets.sh` when the AUR package is absent.
 - **Themes and icons**: `papirus-icon-theme` (GPL-3.0). Nordic and Phinger are downloaded by `install-assets.sh`, not from a package. See [third-party.md](third-party.md).
 - **Desktop**: `xfce4-*` packages, including `xfce4-goodies` members the panel uses (Whisker, clipman, genmon, pulseaudio, power manager, cpugraph, and so on).

@@ -68,10 +68,13 @@ It is OFF after install, reboot, and login. It is switched on only when you run 
 **Apps ignore the proxy after `xfce-proxy on`**
 Only programs started *after* the switch read the proxy variables. Restart the app, or start it from a terminal opened after the switch. Apps that do not honour `HTTP_PROXY`/`SOCKS5` need their own proxy settings.
 
-## Fish, kitty, starship
+## zsh, kitty, starship
 
-**Fish is not the login shell**
-Run `chsh -s "$(command -v fish)"` yourself. The installer does not change your login shell.
+**zsh is not the login shell**
+Run `chsh -s "$(command -v zsh)"` yourself. The installer does not change your login shell. If `chsh` refuses the shell, check that `/usr/bin/zsh` is listed in `/etc/shells`.
+
+**An old `~/.config/fish` directory is still there**
+The installer no longer uses fish and does not delete it. Remove it yourself once you are sure you do not need it.
 
 **Starship prompt shows symbols as boxes**
 The terminal font must be JetBrains Mono Nerd Font. Check that kitty uses it: `kitty +list-fonts | grep -i jetbrains`.
@@ -94,6 +97,6 @@ These items cannot be verified in an automated environment. Work through them af
 - [ ] Brightness and volume keys work (brightnessctl, pactl)
 - [ ] NVIDIA: no tearing in a video or a window drag; `nvidia-smi` still shows the same driver as before
 - [ ] Persian text renders with Vazirmatn in a terminal and in a GTK app
-- [ ] fish starts without errors; starship prompt appears; `extract`, `mkcd`, `proxy` work
+- [ ] zsh starts without errors; autosuggestions and syntax highlighting work; starship prompt appears; `extract`, `mkcd`, `proxy` work
 - [ ] `xfce-proxy status` reports OFF after reboot
 - [ ] `./uninstall.sh` (or `./scripts/restore-backup.sh --dry-run`) lists only project-created files, then `--baseline` restores the prior state

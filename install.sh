@@ -137,7 +137,7 @@ log_step "Assets (themes, icons, cursor, fonts)"
 
 log_step "User configuration"
 for step in configure-xfce configure-gtk configure-fonts configure-panel configure-shortcuts \
-            configure-terminal configure-fish configure-power configure-proxy; do
+            configure-terminal configure-zsh configure-power configure-proxy; do
   "$SCRIPT_DIR/scripts/$step.sh" || report_add WARN "$step reported problems (see above)"
 done
 
@@ -159,7 +159,7 @@ else
   cat <<EOF
 
 Manual steps that this script deliberately does NOT perform:
-  * Make fish your login shell:    chsh -s /usr/bin/fish    (asks for your password)
+  * Make zsh your login shell:     chsh -s /usr/bin/zsh     (asks for your password)
   * Enable system services (only if you use them):
         sudo systemctl enable --now NetworkManager bluetooth
   * Restart the panel and window manager, or log out and back in:

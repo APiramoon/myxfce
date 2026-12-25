@@ -1,0 +1,12 @@
+# Docker shortcuts. Nothing here deletes images, containers or volumes.
+alias dk='docker'
+alias dps='docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"'
+alias dpsa='docker ps -a'
+alias dimg='docker images'
+alias dlogs='docker logs -f'
+alias dexec='docker exec -it'
+alias dfree='docker system df'
+alias dcu='docker compose up -d'
+alias dcd='docker compose down'
+alias dcl='docker compose logs -f'
+alias dcp='docker compose ps'

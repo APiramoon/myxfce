@@ -1,0 +1,12 @@
+# System maintenance and diagnostics (read-only by default).
+alias failed='systemctl --failed'
+alias jerr='journalctl -p err -b --no-pager'
+alias jwarn='journalctl -p warning -b --no-pager'
+alias jboot='journalctl -b --no-pager'
+alias disk='df -hT -x tmpfs -x devtmpfs -x squashfs'
+alias dirsize='du -sh'
+alias sysinfo='fastfetch'
+alias gpu='nvidia-smi'
+alias temps='sensors'
+alias svc='systemctl'
+alias usvc='systemctl --user'

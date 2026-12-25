@@ -73,7 +73,9 @@ ttf-nerd-fonts-symbols-mono
 # --- applications ---
 firefox
 kitty
-fish
+zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
 starship
 mousepad
 evince

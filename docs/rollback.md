@@ -13,7 +13,7 @@ Snapshots live in `~/.local/state/xfce-workstation/backups/`. Each one is a dire
 
 The managed paths are listed in `lib/backup.sh` (`MANAGED_ROOTS`). They are:
 
-`~/.config/{xfce4,Thunar,gtk-3.0,gtk-4.0,fish,fontconfig,kitty,xdg-desktop-portal}`, `~/.config/starship.toml`, `~/.icons/default`, `~/.local/share/themes/Nordic`, the Phinger cursor directories, `~/.local/share/fonts/Vazirmatn`, the three proxy `.desktop` files, and `~/.local/bin/xfce-proxy`.
+`~/.config/{xfce4,Thunar,gtk-3.0,gtk-4.0,zsh,fontconfig,kitty,xdg-desktop-portal}`, `~/.config/starship.toml`, `~/.zshrc`, `~/.icons/default`, `~/.local/share/themes/Nordic`, the Phinger cursor directories, `~/.local/share/fonts/Vazirmatn`, the three proxy `.desktop` files, and `~/.local/bin/xfce-proxy`.
 
 Personal data is **not** in this list and is never touched.
 
