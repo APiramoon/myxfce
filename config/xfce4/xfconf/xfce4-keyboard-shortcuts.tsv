@@ -1,0 +1,44 @@
+# Keyboard shortcuts. Window-manager actions live in /xfwm4/custom, commands in /commands/custom.
+# Convention: Super = workspace/window actions; Super+Alt+p = proxy; XF86 keys = hardware keys.
+# Table is checked for duplicate keys by scripts/configure-shortcuts.sh and tests/run-tests.sh.
+# --- workspaces: switch (Super+1..4), move window (Super+Shift+1..4)
+xfce4-keyboard-shortcuts	/xfwm4/custom/<Super>1	string	workspace_1_key
+xfce4-keyboard-shortcuts	/xfwm4/custom/<Super>2	string	workspace_2_key
+xfce4-keyboard-shortcuts	/xfwm4/custom/<Super>3	string	workspace_3_key
+xfce4-keyboard-shortcuts	/xfwm4/custom/<Super>4	string	workspace_4_key
+xfce4-keyboard-shortcuts	/xfwm4/custom/<Super><Shift>1	string	move_window_workspace_1_key
+xfce4-keyboard-shortcuts	/xfwm4/custom/<Super><Shift>2	string	move_window_workspace_2_key
+xfce4-keyboard-shortcuts	/xfwm4/custom/<Super><Shift>3	string	move_window_workspace_3_key
+xfce4-keyboard-shortcuts	/xfwm4/custom/<Super><Shift>4	string	move_window_workspace_4_key
+xfce4-keyboard-shortcuts	/xfwm4/custom/<Super>Page_Up	string	prev_workspace_key
+xfce4-keyboard-shortcuts	/xfwm4/custom/<Super>Page_Down	string	next_workspace_key
+xfce4-keyboard-shortcuts	/xfwm4/custom/<Super><Shift>Left	string	move_window_left_workspace_key
+xfce4-keyboard-shortcuts	/xfwm4/custom/<Super><Shift>Right	string	move_window_right_workspace_key
+# --- tiling and window state
+xfce4-keyboard-shortcuts	/xfwm4/custom/<Super>Left	string	tile_left_key
+xfce4-keyboard-shortcuts	/xfwm4/custom/<Super>Right	string	tile_right_key
+xfce4-keyboard-shortcuts	/xfwm4/custom/<Super>Up	string	maximize_window_key
+xfce4-keyboard-shortcuts	/xfwm4/custom/<Super>Down	string	tile_down_key
+xfce4-keyboard-shortcuts	/xfwm4/custom/<Super>d	string	show_desktop_key
+xfce4-keyboard-shortcuts	/xfwm4/custom/<Super>q	string	close_window_key
+# --- launchers
+xfce4-keyboard-shortcuts	/commands/custom/<Super>Return	string	kitty
+xfce4-keyboard-shortcuts	/commands/custom/<Super>e	string	thunar
+xfce4-keyboard-shortcuts	/commands/custom/<Super>space	string	xfce4-popup-whiskermenu
+xfce4-keyboard-shortcuts	/commands/custom/<Super>b	string	firefox
+xfce4-keyboard-shortcuts	/commands/custom/<Super>t	string	xfce4-taskmanager
+xfce4-keyboard-shortcuts	/commands/custom/<Super>v	string	xfce4-popup-clipman
+xfce4-keyboard-shortcuts	/commands/custom/<Super>l	string	xflock4
+xfce4-keyboard-shortcuts	/commands/custom/<Super><Alt>p	string	xfce-proxy toggle
+# --- screenshots (xfce4-screenshooter)
+xfce4-keyboard-shortcuts	/commands/custom/Print	string	xfce4-screenshooter -r
+xfce4-keyboard-shortcuts	/commands/custom/<Shift>Print	string	xfce4-screenshooter -f
+xfce4-keyboard-shortcuts	/commands/custom/<Super>Print	string	xfce4-screenshooter -w
+# --- audio (PipeWire via pipewire-pulse)
+xfce4-keyboard-shortcuts	/commands/custom/XF86AudioRaiseVolume	string	pactl set-sink-volume @DEFAULT_SINK@ +5%
+xfce4-keyboard-shortcuts	/commands/custom/XF86AudioLowerVolume	string	pactl set-sink-volume @DEFAULT_SINK@ -5%
+xfce4-keyboard-shortcuts	/commands/custom/XF86AudioMute	string	pactl set-sink-mute @DEFAULT_SINK@ toggle
+xfce4-keyboard-shortcuts	/commands/custom/XF86AudioMicMute	string	pactl set-source-mute @DEFAULT_SOURCE@ toggle
+# --- display brightness (brightnessctl; the udev rule for brightnessctl is shipped by the package)
+xfce4-keyboard-shortcuts	/commands/custom/XF86MonBrightnessUp	string	brightnessctl set +5%
+xfce4-keyboard-shortcuts	/commands/custom/XF86MonBrightnessDown	string	brightnessctl set 5%-

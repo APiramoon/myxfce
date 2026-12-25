@@ -1,0 +1,21 @@
+# Whisker Menu (xfce4-whiskermenu-plugin) - panel plugin id 1.
+# Single application launcher for this workstation. Rofi/Ulauncher are intentionally not installed.
+button-title=
+button-icon=distributor-logo
+button-icon-visible=true
+button-title-visible=false
+view-as-icons=false
+sort-categories=true
+display-recent-default=true
+recent-items-max=10
+favorites-in-recent=true
+launcher-show-name=true
+launcher-show-description=true
+launcher-show-tooltip=true
+category-show-name=true
+category-hover-activate=false
+menu-width=520
+menu-height=560
+menu-opacity=100
+stay-on-focus-out=false
+confirm-session-command=true

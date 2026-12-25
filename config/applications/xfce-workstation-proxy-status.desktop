@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Phone Proxy: Status
+GenericName=Show phone tethering proxy state
+Comment=Show whether the phone tethering proxy is on or off
+Exec=__HOME__/.local/bin/xfce-proxy status
+Icon=network-idle
+Terminal=false
+Categories=Network;Utility;
+Keywords=proxy;status;

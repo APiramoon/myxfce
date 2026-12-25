@@ -1,0 +1,58 @@
+# One top panel (snap position 11 = N, top edge, full width).
+# Left: Whisker menu, workspace pager.  Centre: grouped tasklist.
+# Right: tray, audio, power, proxy, CPU graph, clipboard, clock, session actions.
+# Plugin ids are fixed (1-11) so re-running the installer never duplicates plugins.
+xfce4-panel	/panels	int[]	1
+xfce4-panel	/panels/panel-1/position	string	p=11;x=0;y=0
+xfce4-panel	/panels/panel-1/length	uint	100
+xfce4-panel	/panels/panel-1/size	uint	34
+xfce4-panel	/panels/panel-1/icon-size	uint	16
+xfce4-panel	/panels/panel-1/nrows	uint	1
+xfce4-panel	/panels/panel-1/mode	uint	0
+xfce4-panel	/panels/panel-1/autohide	bool	false
+xfce4-panel	/panels/panel-1/enable-struts	bool	true
+xfce4-panel	/panels/panel-1/position-locked	bool	true
+xfce4-panel	/panels/panel-1/span-monitors	bool	false
+xfce4-panel	/panels/panel-1/dark-mode	bool	true
+xfce4-panel	/panels/panel-1/background-style	uint	0
+xfce4-panel	/panels/panel-1/plugin-ids	int[]	1|2|3|4|5|6|7|8|9|10|11
+xfce4-panel	/plugins/plugin-1	string	whiskermenu
+xfce4-panel	/plugins/plugin-2	string	pager
+xfce4-panel	/plugins/plugin-2/rows	uint	1
+xfce4-panel	/plugins/plugin-3	string	tasklist
+xfce4-panel	/plugins/plugin-3/grouping	uint	1
+xfce4-panel	/plugins/plugin-3/show-labels	bool	false
+xfce4-panel	/plugins/plugin-3/show-tooltips	bool	true
+xfce4-panel	/plugins/plugin-3/flat-buttons	bool	true
+xfce4-panel	/plugins/plugin-4	string	systray
+xfce4-panel	/plugins/plugin-4/square-icons	bool	true
+xfce4-panel	/plugins/plugin-4/symbolic-icons	bool	true
+xfce4-panel	/plugins/plugin-5	string	pulseaudio
+xfce4-panel	/plugins/plugin-5/volume-step	int	5
+xfce4-panel	/plugins/plugin-5/volume-max	int	100
+xfce4-panel	/plugins/plugin-5/enable-keyboard-shortcuts	bool	false
+xfce4-panel	/plugins/plugin-5/show-notifications	bool	true
+xfce4-panel	/plugins/plugin-5/enable-mpris	bool	true
+xfce4-panel	/plugins/plugin-6	string	power-manager-plugin
+xfce4-panel	/plugins/plugin-7	string	genmon
+xfce4-panel	/plugins/plugin-7/command	string	xfce-proxy genmon
+xfce4-panel	/plugins/plugin-7/update-period	int	10
+xfce4-panel	/plugins/plugin-7/use-label	bool	false
+xfce4-panel	/plugins/plugin-7/enable-single-row	bool	true
+xfce4-panel	/plugins/plugin-8	string	cpugraph
+xfce4-panel	/plugins/plugin-8/size	int	40
+xfce4-panel	/plugins/plugin-8/update-interval	int	1000
+xfce4-panel	/plugins/plugin-8/frame	bool	true
+xfce4-panel	/plugins/plugin-9	string	clipman
+xfce4-panel	/plugins/plugin-10	string	clock
+xfce4-panel	/plugins/plugin-10/mode	uint	2
+xfce4-panel	/plugins/plugin-10/digital-format	string	%a %d %b  %H:%M
+xfce4-panel	/plugins/plugin-11	string	actions
+xfce4-panel	/plugins/plugin-11/lock-screen	bool	true
+xfce4-panel	/plugins/plugin-11/logout	bool	true
+xfce4-panel	/plugins/plugin-11/restart	bool	true
+xfce4-panel	/plugins/plugin-11/shutdown	bool	true
+xfce4-panel	/plugins/plugin-11/suspend	bool	true
+xfce4-panel	/plugins/plugin-11/hibernate	bool	false
+xfce4-panel	/plugins/plugin-11/switch-user	bool	false
+xfce4-panel	/plugins/plugin-11/appearance	bool	false

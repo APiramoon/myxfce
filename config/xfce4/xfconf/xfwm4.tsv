@@ -1,0 +1,45 @@
+# xfwm4 window manager settings (channel xfwm4, /general/*).
+# Format: channel<TAB>property<TAB>type<TAB>value   (arrays: values separated by |)
+# Keys verified against xfce-mirror/xfwm4 src/settings.c (see docs/customization.md).
+xfwm4	/general/theme	string	Nordic
+xfwm4	/general/button_layout	string	O|HMC
+xfwm4	/general/title_alignment	string	center
+xfwm4	/general/title_font	string	Inter Semi-Bold 10
+xfwm4	/general/full_width_title	bool	false
+xfwm4	/general/titleless_maximize	bool	false
+xfwm4	/general/double_click_action	string	maximize
+xfwm4	/general/easy_click	string	Alt
+xfwm4	/general/use_compositing	bool	true
+xfwm4	/general/vblank_mode	string	glx
+xfwm4	/general/show_frame_shadow	bool	true
+xfwm4	/general/show_popup_shadow	bool	true
+xfwm4	/general/show_dock_shadow	bool	true
+xfwm4	/general/shadow_opacity	int	45
+xfwm4	/general/shadow_delta_x	int	0
+xfwm4	/general/shadow_delta_y	int	-4
+xfwm4	/general/shadow_delta_width	int	0
+xfwm4	/general/shadow_delta_height	int	2
+xfwm4	/general/frame_opacity	int	100
+xfwm4	/general/inactive_opacity	int	100
+xfwm4	/general/move_opacity	int	100
+xfwm4	/general/resize_opacity	int	100
+xfwm4	/general/popup_opacity	int	100
+xfwm4	/general/click_to_focus	bool	true
+xfwm4	/general/focus_new	bool	true
+xfwm4	/general/raise_on_focus	bool	false
+xfwm4	/general/raise_on_click	bool	true
+xfwm4	/general/prevent_focus_stealing	bool	true
+xfwm4	/general/snap_to_border	bool	true
+xfwm4	/general/snap_to_windows	bool	false
+xfwm4	/general/snap_width	int	8
+xfwm4	/general/tile_on_move	bool	true
+xfwm4	/general/box_move	bool	false
+xfwm4	/general/box_resize	bool	false
+xfwm4	/general/wrap_workspaces	bool	false
+xfwm4	/general/wrap_windows	bool	false
+xfwm4	/general/wrap_cycle	bool	true
+xfwm4	/general/scroll_workspaces	bool	false
+xfwm4	/general/cycle_draw_frame	bool	true
+xfwm4	/general/cycle_hidden	bool	true
+xfwm4	/general/workspace_count	int	4
+xfwm4	/general/workspace_names	string[]	Main / General|Development|Administration|Monitoring / Research

@@ -1,0 +1,84 @@
+# ESSENTIAL - installed by every profile (minimal, default, full).
+# Format: one package per line. "aur:" prefix = AUR package (asked for, never silent).
+# Rationale for each entry is in docs/packages.md.
+
+# --- XFCE core (XFCE 4.20, X11) ---
+xfwm4
+xfce4-panel
+xfce4-settings
+xfce4-session
+xfdesktop
+xfce4-power-manager
+xfce4-screensaver
+xfce4-notifyd
+xfce4-screenshooter
+xfce4-taskmanager
+xfce-polkit
+
+# --- panel plugins (xfce4-goodies and friends) ---
+xfce4-whiskermenu-plugin
+xfce4-pulseaudio-plugin
+xfce4-clipman-plugin
+xfce4-genmon-plugin
+xfce4-cpugraph-plugin
+
+# --- files, archives, removable media ---
+thunar
+thunar-volman
+tumbler
+gvfs
+udisks2
+file-roller
+xdg-user-dirs
+
+# --- portals (native file dialogs, screenshots) ---
+xdg-desktop-portal
+xdg-desktop-portal-gtk
+
+# --- X11 helpers used by the configuration ---
+xorg-xrandr
+xorg-xprop
+xclip
+
+# --- network ---
+networkmanager
+network-manager-applet
+iproute2
+
+# --- bluetooth ---
+bluez
+bluez-utils
+blueman
+
+# --- audio (PipeWire with PulseAudio compatibility) ---
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+libpulse
+pavucontrol
+
+# --- power, brightness ---
+upower
+brightnessctl
+
+# --- look: icons, fonts ---
+papirus-icon-theme
+inter-font
+noto-fonts
+noto-fonts-emoji
+ttf-jetbrains-mono-nerd
+ttf-nerd-fonts-symbols-mono
+
+# --- applications ---
+firefox
+kitty
+fish
+starship
+mousepad
+evince
+ristretto
+mpv
+baobab
+git
+curl
